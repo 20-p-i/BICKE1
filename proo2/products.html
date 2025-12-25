@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GT 650 Products - Constructo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top-header">
+  <h2>Constructo</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a class="active" href="products.html">Products</a>
+    <a href="cart.html" class="cart-link">🛒 Cart <span id="cart-count">0</span></a>
+  </nav>
+</header>
+
+<h1 style="text-align:center; margin:2rem 0;">GT 650 Performance Products</h1>
+
+<div class="products-grid">
+
+<!-- PRODUCT 1: GT 650 Bike -->
+<div class="product-card">
+<div class="dora-ai-tilt">
+<img src="https://cdn-s3.autocarindia.com/RoyalEnfield/Continental-GT-650/_AAB9339.JPG">
+<div class="placeholder-text">GT 650 Bike</div>
+</div>
+<p class="price">₹3,50,000</p>
+<button class="btn secondary" onclick="openDetail('bike')">View Details</button>
+<button class="btn primary add-to-cart" data-name="GT 650 Bike" data-price="350000">Add to Cart</button>
+</div>
+
+<!-- PRODUCT 2: GT 650 Engine -->
+<div class="product-card">
+<div class="dora-ai-tilt">
+<img src="https://cloudfront-us-east-1.images.arcpublishing.com/octane/4FG3CDU45K4VKQW4ED3GDTALLQ.jpg">
+<div class="placeholder-text">GT 650 Engine</div>
+</div>
+<p class="price">₹9,50,000</p>
+<button class="btn secondary" onclick="openDetail('engine')">View Details</button>
+<button class="btn primary add-to-cart" data-name="GT 650 Engine" data-price="950000">Add to Cart</button>
+</div>
+
+<!-- PRODUCT 3: ExoFrame Chassis -->
+<div class="product-card">
+<div class="dora-ai-tilt">
+<img src="https://i.ebayimg.com/images/g/F7QAAOSw5XVioD06/s-l1600.webp">
+<div class="placeholder-text">ExoFrame Chassis</div>
+</div>
+<p class="price">₹6,25,000</p>
+<button class="btn secondary" onclick="openDetail('chassis')">View Details</button>
+<button class="btn primary add-to-cart" data-name="ExoFrame Chassis" data-price="625000">Add to Cart</button>
+</div>
+
+<!-- PRODUCT 4: CryoCool System -->
+<div class="product-card">
+<div class="dora-ai-tilt">
+<img src="https://th.bing.com/th/id/OIP.xCDjeOB6j450-QHaHa">
+<div class="placeholder-text">CryoCool System</div>
+</div>
+<p class="price">₹95,000</p>
+<button class="btn secondary" onclick="openDetail('cooling')">View Details</button>
+<button class="btn primary add-to-cart" data-name="CryoCool System" data-price="95000">Add to Cart</button>
+</div>
+
+<!-- PRODUCT 5: TitanFlow Exhaust -->
+<div class="product-card">
+<div class="dora-ai-tilt">
+<img src="https://www.unitgarage.com/data/prod/img/marmitta_alta_2006-2010__1.jpg">
+<div class="placeholder-text">TitanFlow Exhaust</div>
+</div>
+<p class="price">₹1,50,000</p>
+<button class="btn secondary" onclick="openDetail('exhaust')">View Details</button>
+<button class="btn primary add-to-cart" data-name="TitanFlow Exhaust" data-price="150000">Add to Cart</button>
+</div>
+
+<!-- PRODUCT 6: Magneto Suspension -->
+<div class="product-card">
+<div class="dora-ai-tilt">
+<img src="https://underthehood.co.in/cdn/shop/files/OEM_rear_shock_absorber_148077F.png">
+<div class="placeholder-text">Magneto Suspension</div>
+</div>
+<p class="price">₹3,40,000</p>
+<button class="btn secondary" onclick="openDetail('suspension')">View Details</button>
+<button class="btn primary add-to-cart" data-name="Magneto Suspension" data-price="340000">Add to Cart</button>
+</div>
+
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="detail-modal" id="detailModal">
+  <div class="detail-box" id="detailContent">
+    <span class="close-btn" onclick="closeDetail()">✖</span>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+function openDetail(type){
+  const modal = document.getElementById("detailModal");
+  const box = document.getElementById("detailContent");
+  const details = {
+    bike:`<img src="https://cdn-s3.autocarindia.com/RoyalEnfield/Continental-GT-650/_AAB9339.JPG"><h2>GT 650 Bike</h2><ul><li>648cc Parallel Twin Engine</li><li>Power: 47 PS</li><li>Torque: 52 Nm</li><li>6-Speed Transmission</li></ul><p>Classic café racer designed for performance and style.</p>`,
+    engine:`<img src="https://cloudfront-us-east-1.images.arcpublishing.com/octane/4FG3CDU45K4VKQW4ED3GDTALLQ.jpg"><h2>GT 650 Engine</h2><ul><li>Air-Oil Cooled</li><li>270° Crankshaft</li><li>Smooth Torque Delivery</li></ul>`,
+    chassis:`<img src="https://i.ebayimg.com/images/g/F7QAAOSw5XVioD06/s-l1600.webp"><h2>ExoFrame Chassis</h2><ul><li>High-strength tubular frame</li><li>Rigid & lightweight</li><li>Optimized for GT 650 geometry</li></ul>`,
+    cooling:`<img src="https://th.bing.com/th/id/OIP.xCDjeOB6j450-QHaHa"><h2>CryoCool System</h2><ul><li>Advanced Oil Cooling</li><li>Improved Engine Life</li><li>Stable High RPM Performance</li></ul>`,
+    exhaust:`<img src="https://www.unitgarage.com/data/prod/img/marmitta_alta_2006-2010__1.jpg"><h2>TitanFlow Exhaust</h2><ul><li>Free-Flow Stainless Steel</li><li>Sporty Exhaust Note</li><li>Better Airflow</li></ul>`,
+    suspension:`<img src="https://underthehood.co.in/cdn/shop/files/OEM_rear_shock_absorber_148077F.png"><h2>Magneto Suspension</h2><ul><li>Gas-Charged Suspension</li><li>Better Corner Stability</li><li>Adjustable Preload</li></ul>`
+  };
+  box.innerHTML=`<span class="close-btn" onclick="closeDetail()">✖</span>`+details[type];
+  modal.style.display="flex";
+}
+function closeDetail(){document.getElementById("detailModal").style.display="none";}
+</script>
+
+</body>
+</html>

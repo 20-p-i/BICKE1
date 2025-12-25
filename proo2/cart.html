@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Cart - Constructo</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.cart-container{
+    max-width:900px;
+    margin:40px auto;
+    background:rgba(14,21,36,0.6);
+    padding:25px;
+    border-radius:16px;
+}
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #333;
+    padding:15px 0;
+}
+.cart-item h3{ margin:0; }
+.qty-controls{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.qty-controls button{
+    padding:5px 10px;
+}
+.total-box{
+    text-align:right;
+    margin-top:20px;
+}
+.empty-cart{
+    text-align:center;
+    padding:40px;
+    color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header class="top-header">
+    <h2>Constructo</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<div class="cart-container">
+    <h1>Your Cart</h1>
+    <div id="cart-items"></div>
+
+    <div class="total-box">
+        <h2>Total: ₹<span id="total-price">0</span></h2>
+        <button class="btn primary large">Buy Now</button>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
